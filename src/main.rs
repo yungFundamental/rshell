@@ -8,7 +8,10 @@ mod prompt;
 fn main() {
     let mut last_status = ExitStatus(0);
     loop {
-        let input = get_input(&last_status);
+        let input = match get_input(&last_status) {
+            Some(input) => input,
+            None => break, // Ctrl+D exits cleanly
+        };
         let pipeline = parse(&input);
         last_status = execute(&pipeline);
     }

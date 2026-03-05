@@ -2,7 +2,7 @@ use crate::models::ExitStatus;
 use std::env;
 use std::io::{self, Write};
 
-pub fn get_input(last_status: &ExitStatus) -> String {
+pub fn get_input(last_status: &ExitStatus) -> Option<String> {
     let cwd = env::current_dir()
         .map(|p| p.display().to_string())
         .unwrap_or_else(|_| "?".to_string());
@@ -18,6 +18,9 @@ pub fn get_input(last_status: &ExitStatus) -> String {
     io::stdout().flush().unwrap();
 
     let mut input = String::new();
-    io::stdin().read_line(&mut input).unwrap();
-    input.trim().to_string()
+    match io::stdin().read_line(&mut input) {
+        Ok(0) => None,
+        Ok(_) => Some(input.trim().to_string()),
+        Err(_) => None,
+    }
 }
