@@ -1,3 +1,11 @@
+use crate::models::ExitStatus;
+
+mod executor;
+mod models;
+mod parser;
+mod prompt;
+
 fn main() {
-    println!("Hello, world!");
+    let mut last_status = ExitStatus(0);
+    loop {}
 }
