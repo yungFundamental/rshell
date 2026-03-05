@@ -9,6 +9,10 @@ pub fn execute(pipeline: &Pipeline) -> ExitStatus {
         None => return ExitStatus::SUCCESS,
     };
 
+    if let Some(builtin) = builtin::get_builtin(&cmd.command) {
+        return builtin(cmd);
+    }
+
     match SystemCommand::new(&cmd.command)
         .args(&cmd.arguments)
         .status()
