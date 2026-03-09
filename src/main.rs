@@ -12,7 +12,14 @@ fn main() {
             Some(input) => input,
             None => break, // Ctrl+D exits cleanly
         };
-        let pipeline = parse(&input);
+        let pipeline = match parse(&input) {
+            Ok(pipeline) => pipeline,
+            Err(e) => {
+                eprintln!("{e}");
+                last_status = ExitStatus::FAILURE;
+                continue;
+            }
+        };
         last_status = execute(&pipeline);
     }
 }
