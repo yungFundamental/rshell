@@ -7,11 +7,7 @@ mod prompt;
 
 fn main() {
     let mut last_status = ExitStatus(0);
-    loop {
-        let input = match get_input(&last_status) {
-            Some(input) => input,
-            None => break, // Ctrl+D exits cleanly
-        };
+    while let Some(input) = get_input(&last_status) {
         let pipeline = match parse(&input) {
             Ok(pipeline) => pipeline,
             Err(e) => {
