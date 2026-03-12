@@ -75,7 +75,7 @@ fn execute_pipeline(pipeline: &Pipeline) -> ExitStatus {
         match spawn_command(cmd, stdin, stdout) {
             Some(mut child) => {
                 if !is_last {
-                    prev_stdout = child.stdout.take(); // TODO Does this alter the child?
+                    prev_stdout = child.stdout.take();
                 }
                 children.push(child);
             }
