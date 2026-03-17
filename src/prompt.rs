@@ -4,10 +4,10 @@ use std::io::{self, Write};
 use std::process::Command;
 
 fn shorten_path(path: &str) -> String {
-    if let Ok(home) = env::var("HOME") {
-        if let Some(rest) = path.strip_prefix(&home) {
-            return format!("~{rest}");
-        }
+    if let Ok(home) = env::var("HOME")
+        && let Some(rest) = path.strip_prefix(&home)
+    {
+        return format!("~{rest}");
     }
     path.to_string()
 }
@@ -37,7 +37,8 @@ pub fn get_input(last_status: &ExitStatus) -> Option<String> {
         .unwrap_or_default();
 
     // cyan user, dim separator, blue path, optional magenta branch
-    let header = format!("\x1b[36;1m{user}\x1b[0m \x1b[2min\x1b[0m \x1b[34;1m{cwd}\x1b[0m{branch_segment}");
+    let header =
+        format!("\x1b[36;1m{user}\x1b[0m \x1b[2min\x1b[0m \x1b[34;1m{cwd}\x1b[0m{branch_segment}");
     let glyph = if last_status.is_success() {
         "\x1b[32;1m❯\x1b[0m"
     } else {
